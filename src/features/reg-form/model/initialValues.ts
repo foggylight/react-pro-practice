@@ -5,4 +5,5 @@ export const initialValues: RegFormValues = {
   email: '',
   password: '',
   confirmPassword: '',
+  socialLinks: [{ url: '' }],
 };

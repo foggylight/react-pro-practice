@@ -12,6 +12,9 @@ export const regFormSchema = z
       .refine((value) => value.includes('@'), 'Email должен содержать @'),
     password: z.string().min(8, 'Пароль должен содержать минимум 8 символов'),
     confirmPassword: z.string().min(1, 'Подтвердите пароль'),
+    socialLinks: z
+      .array(z.object({ url: z.url('Некорректный URL') }))
+      .min(1, 'Добавьте хотя бы одну ссылку'),
   })
   .refine(({ password, confirmPassword }) => password === confirmPassword, {
     message: 'Пароли не совпадают',

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useFieldArray, useForm } from 'react-hook-form';
 
 import { Button } from 'shared/ui';
 
@@ -14,6 +14,7 @@ export const RegForm = () => {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<RegFormValues>({
     resolver: zodResolver(regFormSchema),
@@ -21,12 +22,21 @@ export const RegForm = () => {
     mode: 'onChange',
   });
 
+  const {
+    fields: links,
+    append: appendLink,
+    remove: removeLink,
+  } = useFieldArray({
+    control,
+    name: 'socialLinks',
+  });
+
   const onSubmit = handleSubmit(() => {
     setIsSubmitted(true);
   });
 
   return (
-    <div className={styles.container}>
+    <div>
       {isSubmitted && <div className={styles.success}>Форма успешно отправлена</div>}
 
       <form onSubmit={onSubmit} noValidate>
@@ -72,7 +82,38 @@ export const RegForm = () => {
           )}
         </label>
 
-        <Button type="submit" disabled={isSubmitting}>
+        <div className={styles.field}>
+          <span className={styles.label}>Социальные ссылки</span>
+
+          {links.map((field, index) => (
+            <div key={field.id} className={styles.linkField}>
+              <div>
+                <input
+                  className={`${styles.input} ${
+                    errors.socialLinks?.[index]?.url ? styles.inputError : ''
+                  }`}
+                  {...register(`socialLinks.${index}.url`)}
+                />
+                <Button className={styles.deleteButton} onClick={() => removeLink(index)}>
+                  Удалить
+                </Button>
+              </div>
+
+              {errors.socialLinks?.[index]?.url && (
+                <span className={styles.errorMessage}>
+                  {errors.socialLinks[index]?.url?.message}
+                </span>
+              )}
+            </div>
+          ))}
+          {errors.socialLinks?.root && (
+            <span className={styles.errorMessage}>{errors.socialLinks.root.message}</span>
+          )}
+
+          <Button onClick={() => appendLink({ url: '' })}>Добавить ссылку</Button>
+        </div>
+
+        <Button className={styles.submitButton} type="submit" disabled={isSubmitting}>
           Отправить
         </Button>
       </form>
