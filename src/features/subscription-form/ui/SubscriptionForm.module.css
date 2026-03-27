@@ -1,0 +1,34 @@
+.form {
+  max-width: 360px;
+}
+
+.input {
+  padding: 8px 10px;
+  margin-left: 6px;
+  border: 1px solid #cfcfcf;
+  border-radius: 8px;
+}
+
+.inputError {
+  border-color: #d32f2f;
+}
+
+.checkbox {
+  margin: 0 6px 0 0;
+}
+
+.errorMessage {
+  color: #d32f2f;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.success {
+  color: #007c00;
+}

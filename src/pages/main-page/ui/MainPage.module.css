@@ -1,0 +1,22 @@
+.wrapper {
+  padding: 16px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.tab {
+  min-width: 120px;
+  padding: 8px 14px;
+  border: 1px solid #cfcfcf;
+  border-radius: 4px;
+  background-color: white;
+  cursor: pointer;
+}
+
+.tabActive {
+  background-color: #dddddd;
+}

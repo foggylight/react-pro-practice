@@ -1,3 +1,5 @@
+import { MainPage } from 'pages/main-page';
+
 export const App = () => {
-  return <div></div>;
+  return <MainPage />;
 };
