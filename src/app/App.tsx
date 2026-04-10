@@ -1,3 +1,5 @@
+import { PortalShowcase } from 'pages/portal-showcase';
+
 export const App = () => {
-  return <div></div>;
+  return <PortalShowcase />;
 };

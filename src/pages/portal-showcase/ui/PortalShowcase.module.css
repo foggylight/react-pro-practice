@@ -1,0 +1,30 @@
+.page {
+  padding: 16px;
+  min-height: 100vh;
+}
+
+.themeControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.hoverArea {
+  width: fit-content;
+  padding: 8px 16px;
+  background-color: #e0e9ff;
+  border: 1px solid #7a7a7a;
+  border-radius: 6px;
+}
+
+.elementArea {
+  margin-top: 32px;
+}
+
+.element {
+  margin-top: 8px;
+  width: fit-content;
+  padding: 6px 10px;
+  background-color: #dcffc5;
+}
