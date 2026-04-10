@@ -1,0 +1,21 @@
+.tooltip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-family: sans-serif;
+  font-size: 12px;
+}
+
+.tooltipLight {
+  border: 1px solid #c6c6c6;
+  background-color: #ffffff;
+  color: #1f1f1f;
+}
+
+.tooltipDark {
+  border: 1px solid #415372;
+  background-color: #2a364b;
+  color: #eef3ff;
+}
