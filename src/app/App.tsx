@@ -1,3 +1,15 @@
+import {
+  ActionStateWithReducer,
+  FormWithAsyncSave,
+  TodoListOptimistic,
+} from 'features/react19Examples';
+
 export const App = () => {
-  return <div></div>;
+  return (
+    <>
+      <FormWithAsyncSave />
+      <TodoListOptimistic />
+      <ActionStateWithReducer />
+    </>
+  );
 };
